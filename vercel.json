@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://trello-server-y8l4.onrender.com/$1"
+      "destination": "https://trello-api.duckdns.org/$1"
     },
     {
       "source": "/(.*)",
