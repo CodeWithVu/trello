@@ -1,0 +1,119 @@
+.panda-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 424px;
+  margin: 48px auto 32px;
+  padding: 0 20px;
+}
+
+.panda-login__form {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 384px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.panda-companion {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 260px);
+  margin-bottom: -26px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.panda-companion__drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.panda-companion__speech {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 14px 20px;
+  border: 2px solid #303438;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgb(0 0 0 / 12%);
+  color: #303438;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  animation: panda-speech-appear 350ms ease-out both;
+}
+
+.panda-companion__speech::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 60%;
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid #303438;
+  border-bottom: 2px solid #303438;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+@keyframes panda-speech-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.panda-companion__pupil {
+  transition: transform 100ms ease-out;
+}
+
+.panda-companion__wave {
+  transform: rotate(0deg);
+  transform-origin: 100px 205px;
+  transition: transform 280ms ease-in-out;
+}
+
+.panda-companion--covering .panda-companion__wave {
+  transform: rotate(60deg);
+}
+
+@media (max-width: 767px) {
+  .panda-login {
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  .panda-companion {
+    width: 220px;
+    margin-bottom: -22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panda-companion__speech {
+    animation: none;
+  }
+
+  .panda-companion__pupil,
+  .panda-companion__wave {
+    transition: none;
+  }
+
+  .panda-login__form.auth-form-enter {
+    opacity: 1;
+    animation: none;
+  }
+}
