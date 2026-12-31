@@ -11,10 +11,10 @@ function PandaCompanion({ isCoveringEyes = false }) {
       <p className="panda-companion__speech">Hello! welcome back</p>
       <svg ref={drawingRef} className="panda-companion__drawing" viewBox="0 28 320 230" fill="none" aria-hidden="true">
         <g stroke="#303438" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          {/* Shoulders and belly emerge from behind the top edge of the form. */}
-          <path d="M101 177 C84 186 76 204 79 226 H237 C242 205 232 187 216 178 Z" fill="#45494B" />
-          <path d="M79 211 Q157 230 239 210 L237 226 H79 Z" fill="#FAFAF6" stroke="none" />
-          <path d="M79 211 Q157 230 239 210" strokeWidth="2" />
+          {/* The white torso meets the form without a horizontal outline. */}
+          <path d="M79 226 C76 204 84 186 101 177 L216 178 C232 187 242 205 237 226" fill="#FFFFFF" />
+          {/* Dark neck fur follows the chin and curves into the white belly. */}
+          <path d="M92 177 L221 177 Q232 189 236 204 C216 201 197 212 159 212 C124 212 104 202 80 206 Q82 188 92 177 Z" fill="#45494B" stroke="none" />
           {/* The right arm reaches forward to grip the frame. */}
           <path d="M222 191 C239 190 252 202 249 219 L242 234 L215 228 L222 210" fill="#45494B" />
           {/* Ears and head */}

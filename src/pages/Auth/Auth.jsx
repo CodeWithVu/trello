@@ -2,7 +2,8 @@
 import { useLocation, Navigate } from 'react-router-dom'
 import LoginForm from './LoginForm'
 import RegisterForm from './RegisterForm'
-import bgImage from '~/assets/auth/login-register-bg.jpg'
+import BambooBackground from './BambooBackground'
+import ArcticBackground from './ArcticBackground'
 import { useSelector } from 'react-redux'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 
@@ -19,7 +20,11 @@ function Auth() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-start bg-center bg-cover bg-no-repeat" style={{ backgroundImage: `url("${bgImage}")`, boxShadow: 'inset 0 0 0 2000px rgba(0, 0, 0, 0.2)' }}>
+    <div
+      className={`flex flex-col min-h-screen items-center justify-start${isLogin ? ' bamboo-login' : ''}${isRegister ? ' arctic-register' : ''}`}
+    >
+      {isLogin && <BambooBackground />}
+      {isRegister && <ArcticBackground />}
       {isLogin && <LoginForm />}
       {isRegister && <RegisterForm />}
     </div>

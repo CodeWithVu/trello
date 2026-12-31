@@ -1,6 +1,7 @@
 // TrungQuanDev: https://youtube.com/@trungquandev
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { FaEye, FaEyeSlash, FaLock } from 'react-icons/fa'
+import { FcGoogle } from 'react-icons/fc'
 import TrelloIcon from '~/assets/trello.svg?react'
 import { useForm } from 'react-hook-form'
 import { EMAIL_RULE, PASSWORD_RULE, FIELD_REQUIRED_MESSAGE, PASSWORD_RULE_MESSAGE, EMAIL_RULE_MESSAGE } from '~/utils/validators'
@@ -140,6 +141,24 @@ function LoginForm() {
               className="interceptor-loading w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition duration-200"
             >
               Login
+            </button>
+          </div>
+
+          <div className="px-4 pb-4">
+            <div className="mb-4 flex items-center gap-3 text-xs text-gray-500">
+              <span className="h-px flex-1 bg-gray-200" />
+              <span>or</span>
+              <span className="h-px flex-1 bg-gray-200" />
+            </div>
+            <button
+              type="button"
+              className="flex w-full items-center justify-center gap-3 rounded-md border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              onClick={() => toast.info('Google sign-in is not available yet. Please sign in with your email and password.', {
+                toastId: 'google-login-unavailable'
+              })}
+            >
+              <FcGoogle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              Login with Google
             </button>
           </div>
 

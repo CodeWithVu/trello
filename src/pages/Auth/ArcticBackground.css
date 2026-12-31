@@ -1,0 +1,140 @@
+.arctic-register {
+  position: relative;
+  isolation: isolate;
+  background-color: #244c69;
+}
+
+.arctic-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: radial-gradient(ellipse at 55% 50%, #779eb5 0%, transparent 65%), linear-gradient(#16324f 0%, #426f8e 48%, #a6d2df 82%, #e9f5fa 100%);
+}
+
+.arctic-background__moon {
+  position: absolute;
+  top: 12%;
+  right: 15%;
+  width: clamp(38px, 5vw, 70px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eef8ff;
+  box-shadow: 0 0 45px 15px #c3e7ff26, 0 0 100px 40px #c3e7ff14;
+}
+
+.arctic-background__star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #edfaff;
+  animation: arctic-twinkle 6s ease-in-out var(--delay) infinite alternate;
+}
+
+.arctic-background__aurora {
+  position: absolute;
+  top: -18%;
+  left: -15%;
+  width: 130%;
+  height: 57%;
+  border-radius: 40% 60% 45% 55%;
+  filter: blur(25px);
+  transform-origin: 50% 0;
+  animation: arctic-aurora 19s ease-in-out infinite alternate;
+}
+
+.arctic-background__aurora--green {
+  background: linear-gradient(170deg, transparent 38%, #7ce9d01a 51%, #8cf5cf70 62%, #a6f7dc26 67%, transparent 74%);
+  transform: rotate(-12deg);
+}
+
+.arctic-background__aurora--violet {
+  top: -12%;
+  left: 8%;
+  background: linear-gradient(160deg, transparent 42%, #b0a2ee0d 51%, #bda7f54d 61%, #93baf226 66%, transparent 73%);
+  animation-delay: -9s;
+  animation-duration: 24s;
+}
+
+.arctic-background__landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.arctic-background__reflection {
+  opacity: .35;
+  animation: arctic-shimmer 8s ease-in-out infinite alternate;
+}
+
+.arctic-background__ice {
+  animation: arctic-ice-drift 12s ease-in-out infinite alternate;
+}
+
+.arctic-background__snowflake {
+  position: absolute;
+  top: -15px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: arctic-snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes arctic-aurora {
+  from { transform: translate3d(-3%, 0, 0) rotate(-12deg) scaleY(.85); opacity: .6; }
+  to { transform: translate3d(3%, 4%, 0) rotate(-5deg) scaleY(1.15); opacity: 1; }
+}
+
+@keyframes arctic-twinkle {
+  from { opacity: .25; }
+  to { opacity: .85; }
+}
+
+@keyframes arctic-shimmer {
+  from { opacity: .15; }
+  to { opacity: .4; }
+}
+
+@keyframes arctic-ice-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(9px, 3px); }
+}
+
+@keyframes arctic-snowfall {
+  0% { transform: translate3d(0, -15px, 0); opacity: 0; }
+  10% { opacity: .7; }
+  90% { opacity: .5; }
+  100% { transform: translate3d(var(--drift), calc(100vh + 30px), 0); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .arctic-background__moon {
+    top: 9%;
+    right: 10%;
+  }
+
+  .arctic-background__aurora {
+    filter: blur(16px);
+  }
+
+  .arctic-background__snowflake:nth-child(n + 17),
+  .arctic-background__star:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arctic-background__aurora,
+  .arctic-background__star,
+  .arctic-background__reflection,
+  .arctic-background__ice,
+  .arctic-background__snowflake {
+    animation: none;
+  }
+}
