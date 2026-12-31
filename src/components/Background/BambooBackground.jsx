@@ -14,7 +14,7 @@ const GROVES = [
   { x: 1410, height: 820, lean: 7 }
 ]
 
-function BambooBackground() {
+export default function BambooBackground() {
   const id = useId().replace(/:/g, '')
 
   return (
@@ -72,5 +72,3 @@ function BambooBackground() {
     </div>
   )
 }
-
-export default BambooBackground

@@ -14,7 +14,7 @@ function BoardBar({ board }) {
   const isLight = !board?.backgroundImage || board?.backgroundBrightness === 'light'
 
   return (
-    <div className={`w-full h-(--board-bar-height) flex items-center justify-between ${board?.backgroundImage ? `${isLight ? 'bg-white/60' : 'bg-black/20'} ${isLight ? 'text-black' : 'text-white'} backdrop-blur-sm` : 'bg-black/40 text-white'} dark:bg-[#34495e]`} >
+    <div className={`w-full h-(--board-bar-height) flex items-center justify-between ${isLight ? 'bg-white/60 text-black' : 'bg-black/20 text-white'} backdrop-blur-sm dark:bg-[#34495e]`} >
       <div className="flex min-w-0 flex-1 text-white items-center overflow-x-auto overflow-y-hidden px-4
         [&::-webkit-scrollbar]:w-2
         [&::-webkit-scrollbar]:h-2

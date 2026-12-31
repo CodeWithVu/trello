@@ -40,7 +40,7 @@ src/
 
 ### Prerequisites
 - Node.js (v20+)
-- Backend API running locally (refer to `trello-api`)
+- Access to the deployed backend, or a local `trello-api` instance
 
 ### Installation & Setup
 
@@ -54,14 +54,35 @@ src/
    # or
    yarn install
    ```
-3. Establish your environment variables (create `.env`):
+3. Copy `.env.example` to `.env.local` and configure your backend there:
    ```env
-   VITE_API_ROOT=http://localhost:8000
+   BACKEND_PROXY_TARGET=http://localhost:8017
    ```
+   Replace the value in `.env.local` with your deployed backend URL when needed,
+   without a trailing slash. Environment files are ignored by Git; only the
+   placeholder `.env.example` is committed. If unset, the dev server uses the
+   local backend at port `8017`.
+   Restart Vite after changing the target.
+   The frontend keeps `API_ROOT = '/api'`; the dev proxy strips `/api` before
+   forwarding requests and rewrites cookie domain/path for localhost.
 4. Start the development server:
    ```bash
    npm run dev
    ```
+
+   Open the app at `http://localhost:5173` to test cookie-based login locally.
+   Vite uses port `5173` with `strictPort` so the origin stays consistent.
+   The deployed backend validates the `Origin` header and must include
+   `http://localhost:5173` in its production allowlist. Deploy the backend
+   allowlist update before testing local requests against the online API.
+   The dev proxy does not change that application-level policy.
+
+   For Vercel deployment, set `BACKEND_PROXY_TARGET` in the project's Environment
+   Variables for each deployment environment, then redeploy. The routes in
+   `vercel.json` expand this server-side variable for both `/api` and `/socket.io`.
+   See [Vercel route environment variables](https://vercel.com/docs/project-configuration/vercel-json#using-environment-variables-in-routes).
+   Both API and Socket.IO use the frontend origin in the browser. Do not prefix
+   the backend target with `VITE_`, since those variables are exposed to clients.
 
 ## 🎯 Technical Highlights for Employers
 - **Optimistic UI Updates:** Implemented optimistic rendering to update the Redux store instantly when a card moves, reverting only if the API call fails.

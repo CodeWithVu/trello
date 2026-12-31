@@ -316,7 +316,7 @@ function BoardContent({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className={`w-full h-(--board-content-height) ${board?.backgroundImage ? 'bg-transparent' : 'bg - [#015FDD]'} dark:bg-[#34495e] py-2`}>
+      <div className="w-full h-(--board-content-height) bg-transparent py-2">
         <ListColumn columns={orderedColumns} />
         <DragOverlay dropAnimation={dropAnimation}>
           {(!activeDragItemType) && null}

@@ -2,7 +2,7 @@
 import { useLocation, Navigate } from 'react-router-dom'
 import LoginForm from './LoginForm'
 import RegisterForm from './RegisterForm'
-import BambooBackground from './BambooBackground'
+import BambooBackground from '~/components/Background/BambooBackground'
 import ArcticBackground from './ArcticBackground'
 import { useSelector } from 'react-redux'
 import { selectCurrentUser } from '~/redux/user/userSlice'

@@ -1,4 +1,5 @@
-.bamboo-login {
+.bamboo-login,
+.bamboo-page {
   position: relative;
   isolation: isolate;
   background-color: #e8efdd;

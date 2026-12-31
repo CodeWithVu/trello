@@ -8,12 +8,20 @@ import { useSelector } from 'react-redux'
 import { selectCurrentUser } from '~/redux/user/userSlice'
 import Settings from '~/pages/Settings/Settings'
 import Boards from './pages/Boards'
+import BambooBackground from '~/components/Background/BambooBackground'
 
 // sử dụng Outlet của react router dom để hiển thị các child route
 const ProtectedRoutes = ({ user }) => {
   if (!user) {
     return <Navigate to="/login" replace={true} />
-  } else return <Outlet />
+  }
+
+  return (
+    <div className="bamboo-page min-h-screen">
+      <BambooBackground />
+      <Outlet />
+    </div>
+  )
 }
 
 

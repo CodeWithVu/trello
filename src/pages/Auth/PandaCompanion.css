@@ -102,6 +102,34 @@
   }
 }
 
+.panda-companion.panda-companion--side-speech {
+  width: min(100%, 384px);
+  margin-bottom: -6.2%;
+}
+
+.panda-companion--side-speech .panda-companion__drawing {
+  width: 62%;
+}
+
+.panda-companion--side-speech .panda-companion__speech {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  left: 61%;
+  width: auto;
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.panda-companion--side-speech .panda-companion__speech::after {
+  top: 22px;
+  bottom: auto;
+  left: -8px;
+  border-right: 0;
+  border-left: 2px solid #303438;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panda-companion__speech {
     animation: none;

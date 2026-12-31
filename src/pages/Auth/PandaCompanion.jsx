@@ -7,7 +7,7 @@ function PandaCompanion({ isCoveringEyes = false }) {
   const { drawingRef, pupilsRef } = useBearGaze()
 
   return (
-    <div className={`panda-companion${isCoveringEyes ? ' panda-companion--covering' : ''}`}>
+    <div className={`panda-companion panda-companion--side-speech${isCoveringEyes ? ' panda-companion--covering' : ''}`}>
       <p className="panda-companion__speech">Hello! welcome back</p>
       <svg ref={drawingRef} className="panda-companion__drawing" viewBox="0 28 320 230" fill="none" aria-hidden="true">
         <g stroke="#303438" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
